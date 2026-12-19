@@ -1,0 +1,50 @@
+/* Look of https://fabio-fernando-dev.github.io/ on top of the DocFX "modern" template. */
+html[data-bs-theme='light'] {
+  --bs-body-bg: #f7f9fa; --bs-body-bg-rgb: 247, 249, 250;
+  --bs-body-color: #14202a; --bs-body-color-rgb: 20, 32, 42;
+  --bs-secondary-color: #56656f; --bs-tertiary-color: #56656f;
+  --bs-border-color: #dde4e8; --bs-border-color-translucent: #dde4e8;
+  --surface: #ffffff;
+  --accent: #0b8a8f; --accent-rgb: 11, 138, 143;
+}
+html[data-bs-theme='dark'] {
+  --bs-body-bg: #0b1014; --bs-body-bg-rgb: 11, 16, 20;
+  --bs-body-color: #e3ebf0; --bs-body-color-rgb: 227, 235, 240;
+  --bs-secondary-color: #8d9ba5; --bs-tertiary-color: #8d9ba5;
+  --bs-border-color: #1f2a32; --bs-border-color-translucent: #1f2a32;
+  --surface: #121a20;
+  --accent: #2dd4cf; --accent-rgb: 45, 212, 207;
+}
+html[data-bs-theme] {
+  --bs-primary: var(--accent); --bs-primary-rgb: var(--accent-rgb);
+  --bs-link-color: var(--accent); --bs-link-color-rgb: var(--accent-rgb);
+  --bs-link-hover-color: var(--accent); --bs-link-hover-color-rgb: var(--accent-rgb);
+  --bs-secondary-bg: var(--surface); --bs-tertiary-bg: var(--surface);
+  --bs-border-radius: 12px;
+  --bs-body-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-font-monospace: ui-monospace, monospace;
+}
+
+body { font-size: 17px; line-height: 1.6; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+body > header.bg-body {
+  background: color-mix(in srgb, var(--bs-body-bg) 85%, transparent) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 0 !important;
+}
+.container-xxl { max-width: 1280px; }
+.navbar-brand { font-weight: 700; font-size: 1em; }
+.navbar-brand:hover { text-decoration: none; }
+#logo { height: 28px; width: auto; margin-right: 0.55rem; }
+
+article h1, article h2, article h3 { font-weight: 700; line-height: 1.2; }
+article h1 { font-size: clamp(2rem, 5vw, 3rem); }
+article h2 { font-size: 1.6rem; margin-top: 3rem; }
+article h2::before { content: '// '; display: inline; /* DocFX hides it on phones */ color: var(--accent); font-family: var(--bs-font-monospace); }
+
+article pre { background: var(--surface); border: 1px solid var(--bs-border-color); border-radius: 12px; }
+article pre code.hljs { background: none !important; }
+article :not(pre) > code { color: inherit; background: rgba(var(--accent-rgb), 0.1); padding: 0.15rem 0.4rem; border-radius: 6px; }

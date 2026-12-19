@@ -11,10 +11,11 @@
       { "src": "../Packages", "dest": "packages", "files": ["*/README.md", "*/CHANGELOG.md", "*/LICENSE.md"] }
     ],
     "output": "_site",
-    "template": ["default", "modern"],
+    "template": ["default", "modern", "template"],
     "globalMetadata": {
       "_appName": "Fried Chicken",
       "_appTitle": "Fried Chicken - Game Dev Tools",
+      "_appFooter": "© 2026 Fabio Fernando",
       "_enableSearch": true
     }
   }
