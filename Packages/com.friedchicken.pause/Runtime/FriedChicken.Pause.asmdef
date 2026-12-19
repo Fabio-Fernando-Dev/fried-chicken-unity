@@ -1,0 +1,8 @@
+{
+    "name": "FriedChicken.Pause",
+    "rootNamespace": "FriedChicken.Pause",
+    "references": [
+        "FriedChicken.Managers"
+    ],
+    "autoReferenced": true
+}

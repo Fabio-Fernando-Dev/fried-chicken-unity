@@ -1,0 +1,12 @@
+{
+    "name": "FriedChicken.Pause.Editor",
+    "rootNamespace": "FriedChicken.Pause.Editor",
+    "references": [
+        "FriedChicken.Managers",
+        "FriedChicken.Pause"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false
+}

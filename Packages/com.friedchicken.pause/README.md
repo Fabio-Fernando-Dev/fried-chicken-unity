@@ -1,0 +1,126 @@
+# Fried Chicken - Pause
+
+Stackable pause for Unity. Menus, dialogues and cutscenes can pause at the same time, and the game only resumes when all of them are done.
+
+Requires Unity 6000.5 or newer.
+
+## Installation
+
+1. Open **Edit > Project Settings > Package Manager** and add a scoped registry:
+   - **Name:** `OpenUPM`
+   - **URL:** `https://package.openupm.com`
+   - **Scope(s):** `com.friedchicken`
+2. Open the Package Manager window, choose **+ > Install package by name** and enter `com.friedchicken.pause`.
+
+[Fried Chicken - Manager](https://github.com/Fabio-Fernando-Dev/fried-chicken-unity/tree/main/Packages/com.friedchicken.manager) is installed along with it. There is nothing to place in the scene.
+
+## Pause while a menu is open
+
+Add **Fried Chicken > Pause While Active** to the root of the menu. The game pauses when the menu is activated and resumes when it is deactivated or destroyed. No code needed.
+
+## Open the menu with a key
+
+With the Input System, put this on an object that is always active, not on the menu itself:
+
+```csharp
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PauseKey : MonoBehaviour
+{
+    [SerializeField] GameObject menu; // has Pause While Active
+    [SerializeField] InputActionReference pauseAction;
+
+    void OnEnable()
+    {
+        pauseAction.action.Enable();
+        pauseAction.action.performed += Toggle;
+    }
+
+    void OnDisable() => pauseAction.action.performed -= Toggle;
+
+    void Toggle(InputAction.CallbackContext context) => menu.SetActive(!menu.activeSelf);
+}
+```
+
+## Pause from code
+
+Whoever pauses is the reason, and must resume with the same object:
+
+```csharp
+using FriedChicken.Pause;
+using UnityEngine;
+
+public class Dialogue : MonoBehaviour
+{
+    public void Open() => PauseManager.Instance.Pause(this);
+    public void Close() => PauseManager.Instance.Resume(this);
+}
+```
+
+If the player opens the menu during this dialogue, there are two reasons. Closing the menu does not resume the game, because the dialogue is still pausing it.
+
+If your scripts use an assembly definition, add references to `FriedChicken.Pause` and `FriedChicken.Managers`.
+
+## React to the pause
+
+Add **Fried Chicken > Pause Events** and use `OnPaused` and `OnResumed` in the Inspector. Activating the object with the game already paused does not raise `OnPaused`.
+
+## Keep something running
+
+Add **Fried Chicken > Ignore Pause** to an object, such as the root of the UI. The Animators, particles and Audio Sources of the object and its children keep running during the pause.
+
+It looks for children when it is enabled. Call `Refresh()` after adding new ones. Disabling the component does not undo the change.
+
+## Turn off the controls
+
+With the Input System installed, add **Fried Chicken > Pause Input** and check the action maps to turn off during the pause, such as `Player`. When the game resumes, only the maps that were on are turned back on. With a `PlayerInput` on the same object, it uses the actions of that component.
+
+Leave out the maps used by the UI and the one with the pause key, or the key won't be able to close the menu.
+
+## Options
+
+Open **Fried Chicken > Managers** and customize `PauseManager`:
+
+| Option | Default | Description |
+|---|---|---|
+| Pause Audio | on | Pauses the sound of the game. |
+| Pause On Focus Loss Desktop | off | Pauses while the window is not focused. |
+| Pause On Focus Loss Mobile | on | Pauses while the app is not focused or is in the background. |
+
+Losing focus has no effect in the editor. On mobile, opening the on-screen keyboard does not count as losing focus.
+
+## Find out who is pausing
+
+In Play mode, select `PauseManager` under `DontDestroyOnLoad`. Its Inspector lists the reasons; click one to select the object.
+
+## API
+
+`PauseManager.Instance`
+
+| Member | Description |
+|---|---|
+| `Pause(reason)` | Pauses until `Resume` is called with the same reason. Pausing twice with the same reason counts once. |
+| `Resume(reason)` | Removes the reason. Logs a warning if it was not pausing the game. |
+| `Clear()` | Removes every reason, such as when loading a saved game. |
+| `IsPaused` | `true` while there is at least one reason. |
+| `Reasons` | Who is pausing the game. |
+| `OnPaused`, `OnResumed` | `UnityEvent`s raised once per pause. |
+
+Full reference: [API documentation](https://fabio-fernando-dev.github.io/fried-chicken-unity/).
+
+## Good to know
+
+- The pause sets `Time.timeScale` to zero and restores it afterwards. If another script changes it during the pause, the game stays paused and the new value is used when it resumes. A change to zero during the pause can't be detected.
+- Scripts that use unscaled time, such as `Time.unscaledDeltaTime` or `WaitForSecondsRealtime`, don't stop by themselves. `Update` also keeps being called. Check `IsPaused` or use Pause Events.
+- If a reason is destroyed without calling `Resume`, it leaves by itself, with a warning.
+- Pause Input can't reach the C# class generated by the Input System (`new Controls()`), which has its own copy of the actions.
+- Not meant for online games: stopping the local time does not pause the server.
+
+## Support
+
+Free to use. If it helps you, consider [sponsoring the project](https://github.com/sponsors/Fabio-Fernando-Dev).
+
+## License
+
+[MIT](LICENSE.md). Free to use, including in commercial games.

@@ -1,0 +1,22 @@
+{
+    "name": "FriedChicken.Pause.InputSystem.Editor",
+    "rootNamespace": "FriedChicken.Pause.Editor",
+    "references": [
+        "FriedChicken.Pause.InputSystem",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "FRIEDCHICKEN_INPUTSYSTEM"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "FRIEDCHICKEN_INPUTSYSTEM"
+        }
+    ]
+}

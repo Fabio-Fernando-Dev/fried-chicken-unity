@@ -11,4 +11,5 @@
 !/Packages/
 /Packages/*
 !/Packages/com.friedchicken.manager/
+!/Packages/com.friedchicken.pause/
 !/Packages/com.friedchicken.persistentid/

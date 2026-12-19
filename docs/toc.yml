@@ -1,5 +1,7 @@
 - name: Manager
   href: ../Packages/com.friedchicken.manager/README.md
+- name: Pause
+  href: ../Packages/com.friedchicken.pause/README.md
 - name: Persistent ID
   href: ../Packages/com.friedchicken.persistentid/README.md
 - name: API

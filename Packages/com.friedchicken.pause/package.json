@@ -1,0 +1,27 @@
+{
+  "name": "com.friedchicken.pause",
+  "version": "0.1.0",
+  "displayName": "Fried Chicken - Pause",
+  "description": "Stackable pause: menus, dialogues and cutscenes can pause at the same time, and the game only resumes when all of them are done.",
+  "unity": "6000.5",
+  "author": {
+    "name": "fabio-fernando-dev"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Fabio-Fernando-Dev/fried-chicken-unity.git",
+    "directory": "Packages/com.friedchicken.pause"
+  },
+  "keywords": [
+    "pause",
+    "timescale",
+    "menu"
+  ],
+  "dependencies": {
+    "com.friedchicken.manager": "0.1.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0"
+  }
+}
