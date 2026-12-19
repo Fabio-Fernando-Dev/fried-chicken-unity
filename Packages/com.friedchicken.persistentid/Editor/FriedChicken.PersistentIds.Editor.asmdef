@@ -1,0 +1,11 @@
+{
+    "name": "FriedChicken.PersistentIds.Editor",
+    "rootNamespace": "FriedChicken.PersistentIds.Editor",
+    "references": [
+        "FriedChicken.PersistentIds"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

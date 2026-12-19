@@ -7,6 +7,7 @@ Small, focused Unity packages that work on their own and fit together. Free and 
 | Package | ID | What it does |
 |---|---|---|
 | [Manager](Packages/com.friedchicken.manager/README.md) | `com.friedchicken.manager` | Creates, configures and gives access to global managers, in dependency order, before the first scene. |
+| [Persistent ID](Packages/com.friedchicken.persistentid/README.md) | `com.friedchicken.persistentid` | Gives GameObjects a unique ID that stays the same between sessions, and finds them by it. |
 
 Requires Unity 6000.5 or newer.
 

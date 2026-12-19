@@ -1,0 +1,25 @@
+{
+  "name": "com.friedchicken.persistentid",
+  "version": "0.1.0",
+  "displayName": "Fried Chicken - Persistent ID",
+  "description": "Gives GameObjects a unique ID that stays the same between sessions, and finds them by it.",
+  "unity": "6000.5",
+  "author": {
+    "name": "fabio-fernando-dev"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Fabio-Fernando-Dev/fried-chicken-unity.git",
+    "directory": "Packages/com.friedchicken.persistentid"
+  },
+  "keywords": [
+    "id",
+    "guid",
+    "persistent",
+    "save"
+  ],
+  "dependencies": {
+    "com.friedchicken.manager": "0.1.0"
+  }
+}

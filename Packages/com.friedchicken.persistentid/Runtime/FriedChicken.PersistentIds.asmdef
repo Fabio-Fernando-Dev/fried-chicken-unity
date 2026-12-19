@@ -1,0 +1,8 @@
+{
+    "name": "FriedChicken.PersistentIds",
+    "rootNamespace": "FriedChicken.PersistentIds",
+    "references": [
+        "FriedChicken.Managers"
+    ],
+    "autoReferenced": true
+}
