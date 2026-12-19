@@ -20,6 +20,10 @@ Requires Unity 6000.5 or newer.
 
 Dependencies between the packages are installed automatically.
 
+## Support
+
+These packages are free. If they help you, you can [sponsor their development](https://github.com/sponsors/Fabio-Fernando-Dev). Donations are optional and don't unlock anything.
+
 ## License
 
 [MIT](LICENSE). Free to use, including in commercial games.
