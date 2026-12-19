@@ -1,0 +1,9 @@
+# Only what is listed here goes in. Add each released package by name.
+/*
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/README.md
+!/Packages/
+/Packages/*
+!/Packages/com.friedchicken.manager/

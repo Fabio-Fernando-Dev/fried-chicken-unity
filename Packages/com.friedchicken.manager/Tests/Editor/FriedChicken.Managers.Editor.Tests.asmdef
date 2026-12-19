@@ -1,0 +1,22 @@
+{
+    "name": "FriedChicken.Managers.Editor.Tests",
+    "rootNamespace": "FriedChicken.Managers.Editor.Tests",
+    "references": [
+        "FriedChicken.Managers",
+        "FriedChicken.Managers.Editor",
+        "FriedChicken.Managers.Tests",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

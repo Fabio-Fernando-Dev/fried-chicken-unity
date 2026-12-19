@@ -1,0 +1,11 @@
+{
+    "name": "FriedChicken.Managers.Editor",
+    "rootNamespace": "FriedChicken.Managers.Editor",
+    "references": [
+        "FriedChicken.Managers"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

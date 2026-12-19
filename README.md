@@ -1,0 +1,25 @@
+# Fried Chicken - Game Dev Tools
+
+Small, focused Unity packages that work on their own and fit together. Free and open source.
+
+## Packages
+
+| Package | ID | What it does |
+|---|---|---|
+| [Manager](Packages/com.friedchicken.manager/README.md) | `com.friedchicken.manager` | Creates, configures and gives access to global managers, in dependency order, before the first scene. |
+
+Requires Unity 6000.5 or newer.
+
+## Installation
+
+1. Open **Edit > Project Settings > Package Manager** and add a scoped registry:
+   - **Name:** `OpenUPM`
+   - **URL:** `https://package.openupm.com`
+   - **Scope(s):** `com.friedchicken`
+2. Open the Package Manager window, choose **+ > Install package by name** and enter the package ID.
+
+Dependencies between the packages are installed automatically.
+
+## License
+
+[MIT](LICENSE). Free to use, including in commercial games.

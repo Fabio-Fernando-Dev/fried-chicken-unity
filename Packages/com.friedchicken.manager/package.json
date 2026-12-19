@@ -1,0 +1,23 @@
+{
+  "name": "com.friedchicken.manager",
+  "version": "0.1.0",
+  "displayName": "Fried Chicken - Manager",
+  "description": "Creates, configures and gives access to global managers, in dependency order, before the first scene.",
+  "unity": "6000.5",
+  "author": {
+    "name": "fabio-fernando-dev"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Fabio-Fernando-Dev/fried-chicken-unity.git",
+    "directory": "Packages/com.friedchicken.manager"
+  },
+  "keywords": [
+    "manager",
+    "singleton",
+    "service",
+    "initialization"
+  ],
+  "dependencies": {}
+}
