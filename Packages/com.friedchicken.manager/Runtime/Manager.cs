@@ -35,6 +35,7 @@ namespace FriedChicken.Managers
     /// Created before the first scene and kept until the game ends; nothing to place in a scene.
     /// Time-based managers choose between game time (stops on pause) and unscaled time themselves.
     /// </summary>
+    /// <typeparam name="T">The manager class itself.</typeparam>
     public abstract class Manager<T> : ManagerBase where T : Manager<T>
     {
         /// <summary>The manager, or null (with one error per Play) if it is turned off.</summary>

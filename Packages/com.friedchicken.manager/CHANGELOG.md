@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Completed the API comments shown in the editor and in the documentation.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

@@ -11,6 +11,8 @@ Small, focused Unity packages that work on their own and fit together. Free and 
 
 Requires Unity 6000.5 or newer.
 
+Documentation and API reference: https://fabio-fernando-dev.github.io/fried-chicken-unity/
+
 ## Installation
 
 1. Open **Edit > Project Settings > Package Manager** and add a scoped registry:

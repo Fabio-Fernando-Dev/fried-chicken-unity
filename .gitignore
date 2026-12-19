@@ -5,6 +5,9 @@
 !/.github/
 !/LICENSE
 !/README.md
+!/docs/
+/docs/_site/
+/docs/api/
 !/Packages/
 /Packages/*
 !/Packages/com.friedchicken.manager/

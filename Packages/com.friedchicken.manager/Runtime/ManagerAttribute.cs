@@ -9,9 +9,13 @@ namespace FriedChicken.Managers
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]
     public sealed class ManagerAttribute : Attribute
     {
+        /// <summary>The stable ID of the manager.</summary>
         public string Id { get; }
+
+        /// <summary>Managers that must exist before this one. If one is not available, this one is not created.</summary>
         public Type[] DependsOn { get; set; } = Type.EmptyTypes;
 
+        /// <summary>Sets the stable ID of the manager.</summary>
         /// <param name="id">Never change it once released: the on/off choice is stored under this ID.</param>
         public ManagerAttribute(string id) => Id = id;
     }

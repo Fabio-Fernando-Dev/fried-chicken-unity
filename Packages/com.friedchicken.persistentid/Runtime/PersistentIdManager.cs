@@ -13,7 +13,10 @@ namespace FriedChicken.PersistentIds
         readonly Dictionary<string, PersistentId> loaded = new();
         readonly Dictionary<string, UnityAction<PersistentId>> watchers = new();
 
-        /// <summary>False, without an error, if no active object has this ID.</summary>
+        /// <summary>Finds the active object with this ID.</summary>
+        /// <param name="id">The ID to look for.</param>
+        /// <param name="found">The object, or null if it is not loaded.</param>
+        /// <returns>False, without an error, if no active object has this ID.</returns>
         public bool TryFind(string id, out PersistentId found)
         {
             found = null;
@@ -24,12 +27,17 @@ namespace FriedChicken.PersistentIds
         /// Calls <paramref name="onChanged"/> now and each time the object with this ID appears or goes away,
         /// with null when it is not loaded. Call <see cref="Unwatch"/> when done.
         /// </summary>
+        /// <param name="id">The ID to watch. The object does not need to be loaded.</param>
+        /// <param name="onChanged">Receives the object, or null when it is not loaded.</param>
         public void Watch(string id, UnityAction<PersistentId> onChanged)
         {
             watchers[id] = watchers.GetValueOrDefault(id) + onChanged;
             onChanged(loaded.GetValueOrDefault(id));
         }
 
+        /// <summary>Stops the calls started by <see cref="Watch"/>.</summary>
+        /// <param name="id">The watched ID.</param>
+        /// <param name="onChanged">The same method given to <see cref="Watch"/>.</param>
         public void Unwatch(string id, UnityAction<PersistentId> onChanged)
         {
             if (!watchers.TryGetValue(id, out var current)) return;

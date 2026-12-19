@@ -37,8 +37,12 @@ namespace FriedChicken.PersistentIds
 
         /// <summary>
         /// Creates a copy with the next ID of this object ("its ID/3"), in the same scene.
-        /// Spawning in the same order gives the same IDs. Returns null, with an error, if this object has no ID.
+        /// Spawning in the same order gives the same IDs.
         /// </summary>
+        /// <param name="prefab">A prefab with a Persistent ID on its root, not an object from a scene.</param>
+        /// <param name="position">World position of the new object.</param>
+        /// <param name="rotation">World rotation of the new object.</param>
+        /// <returns>The new object, or null, with an error, if this object has no ID.</returns>
         public PersistentId Spawn(PersistentId prefab, Vector3 position, Quaternion rotation)
         {
             if (!CanSpawn(prefab)) return null;
@@ -47,6 +51,11 @@ namespace FriedChicken.PersistentIds
         }
 
         /// <summary>Creates again, when loading, an object that <see cref="Spawn"/> created. Its ID won't be given to another one.</summary>
+        /// <param name="prefab">A prefab with a Persistent ID on its root, not an object from a scene.</param>
+        /// <param name="savedId">The ID the object had when it was saved.</param>
+        /// <param name="position">World position of the new object.</param>
+        /// <param name="rotation">World rotation of the new object.</param>
+        /// <returns>The new object, or null, with an error, if this object has no ID or did not spawn the saved one.</returns>
         public PersistentId Respawn(PersistentId prefab, string savedId, Vector3 position, Quaternion rotation)
         {
             if (!CanSpawn(prefab)) return null;
